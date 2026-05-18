@@ -1,0 +1,5 @@
+"use client";
+import { useState } from "react";import QuestionCard, { Question } from "@/components/questions/QuestionCard";
+export default function PracticePage(){ const [qs,setQs]=useState<Question[]>([]); const [idx,setIdx]=useState(0); const [sel,setSel]=useState<number|undefined>();
+ const gen=async()=>{const r=await fetch('/api/aptitude',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:'Generate 5 medium Quantitative MCQs'})}); const d=await r.json(); setQs(d.questions||[]); setIdx(0); setSel(undefined);};
+ const q=qs[idx]; return <main className="mx-auto max-w-4xl p-6"><h1 className="mb-6 text-2xl font-bold">Practice</h1><button onClick={gen} className="mb-6 rounded bg-indigo-700 px-4 py-2">Generate Questions</button>{q&&<><QuestionCard question={q} selected={sel} onSelect={setSel}/><div className="mt-4 flex gap-2"><button onClick={()=>setIdx(i=>Math.min(i+1,qs.length-1))} className="rounded bg-amber-500 px-4 py-2 text-black">Next Question</button></div></>}</main>; }
