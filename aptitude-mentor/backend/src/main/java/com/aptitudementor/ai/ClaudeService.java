@@ -1,0 +1,6 @@
+package com.aptitudementor.ai;
+import lombok.RequiredArgsConstructor;import org.springframework.beans.factory.annotation.Value;import org.springframework.http.*;import org.springframework.stereotype.Service;import org.springframework.web.client.RestTemplate;import java.util.*;
+@Service @RequiredArgsConstructor public class ClaudeService { private final PromptBuilder promptBuilder; private final RestTemplate rt=new RestTemplate(); @Value("${anthropic.api-key}") private String key; @Value("${anthropic.model}") private String model;
+ public String generateQuestions(Map<String,Object> context, String userPrompt){ HttpHeaders h=new HttpHeaders(); h.setContentType(MediaType.APPLICATION_JSON); h.set("x-api-key",key); h.set("anthropic-version","2023-06-01");
+  Map<String,Object> body=Map.of("model",model,"max_tokens",2000,"system",promptBuilder.build(context),"messages",List.of(Map.of("role","user","content",userPrompt)));
+  return rt.postForEntity("https://api.anthropic.com/v1/messages", new HttpEntity<>(body,h), String.class).getBody(); }}

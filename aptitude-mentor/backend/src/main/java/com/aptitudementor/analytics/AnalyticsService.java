@@ -1,0 +1,1 @@
+package com.aptitudementor.analytics; import org.springframework.stereotype.Service; import java.util.*; @Service public class AnalyticsService { public Map<String,Object> compute(UUID userId){ return Map.of("userId",userId,"readinessScore",67.5,"recommendations",List.of("Focus on Time-Speed-Distance","Practice DI caselets")); }}
